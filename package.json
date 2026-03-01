@@ -1,0 +1,14 @@
+{
+  "name": "securesign",
+  "version": "0.1.0",
+  "description": "Review and sign Ethereum payloads via URL — static, IPFS-hosted, no backend",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "dev": "esbuild src/app.ts --bundle --outfile=dist/app.js --sourcemap --watch --serve=8420 --servedir=src"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}
