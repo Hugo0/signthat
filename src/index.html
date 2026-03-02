@@ -5,33 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SecureSign — Review &amp; Sign Ethereum Payloads</title>
   <meta name="description" content="Client-side tool for reviewing and signing EIP-712 typed data, personal messages, and transactions via hardware wallet. No server, no tracking. IPFS-hosted.">
-  <meta name="theme-color" content="#6366f1">
+  <meta name="theme-color" content="#C8A97E">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SecureSign">
-  <meta property="og:description" content="Review and sign Ethereum payloads with your hardware wallet. Client-side, open source, IPFS-hosted.">
+  <meta property="og:title" content="SecureSign — Sign Ethereum Payloads via URL">
+  <meta property="og:description" content="Zero-trust signing for AI agents and humans. 39KB, no backend, IPFS-hosted. Review EIP-712 data and transactions with your hardware wallet.">
   <meta property="og:site_name" content="SecureSign">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="SecureSign">
-  <meta name="twitter:description" content="Review and sign Ethereum payloads with your hardware wallet. Client-side, open source, IPFS-hosted.">
+  <meta property="og:image" content="https://api.securesign.xyz/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SecureSign — Sign Ethereum Payloads via URL">
+  <meta name="twitter:description" content="Zero-trust signing for AI agents and humans. 39KB, no backend, IPFS-hosted. Review EIP-712 data and transactions with your hardware wallet.">
+  <meta name="twitter:image" content="https://api.securesign.xyz/og.png">
   <meta name="twitter:creator" content="@uwwgo">
 
   <!-- Inline SVG Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%236366f1'/><path d='M30 55 L45 70 L70 35' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23C8A97E'/><path d='M30 55 L45 70 L70 35' stroke='%23141210' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
 
   <style>
     :root {
-      --bg: #0a0a0f;
-      --surface: #12121a;
-      --border: #1e1e2e;
-      --text: #e0e0e8;
-      --text-dim: #8888a0;
-      --accent: #6366f1;
-      --accent-hover: #818cf8;
-      --green: #22c55e;
-      --red: #ef4444;
-      --mono-bg: #1a1a28;
+      --bg: #141210;
+      --surface: #1C1A17;
+      --border: #2A2520;
+      --text: #E8E2D6;
+      --text-dim: #8C8578;
+      --accent: #C8A97E;
+      --accent-hover: #D9BC94;
+      --green: #7EBF8E;
+      --red: #D4634B;
+      --mono-bg: #1A1815;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,6 +41,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
       background: var(--bg);
+      background-image: radial-gradient(ellipse 600px 400px at 50% 0%, rgba(200, 169, 126, 0.03) 0%, transparent 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -61,21 +64,24 @@
     }
 
     header h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--accent);
     }
 
     header .build-info {
       font-size: 0.75rem;
       color: var(--text-dim);
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-family: Menlo, 'Courier New', monospace;
     }
 
     .section {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: none;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
       padding: 1.25rem;
       margin-bottom: 1rem;
     }
@@ -116,8 +122,9 @@
     }
 
     .format-label {
-      font-size: 0.75rem;
-      font-weight: 500;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -125,7 +132,7 @@
     }
 
     .mono {
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-family: Menlo, 'Courier New', monospace;
       font-size: 0.82rem;
       word-break: break-all;
     }
@@ -142,17 +149,18 @@
       font-family: inherit;
       cursor: pointer;
       border: none;
-      border-radius: 6px;
+      border-radius: 4px;
       font-size: 0.9rem;
       font-weight: 500;
-      transition: background 0.15s;
+      transition: background 0.15s, color 0.15s;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: white;
+      color: var(--bg);
       padding: 0.75rem 1.5rem;
       width: 100%;
+      font-weight: 600;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -175,6 +183,57 @@
       background: var(--border);
     }
 
+    /* Wallet picker (EIP-6963) */
+    .wallet-picker-label {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .wallet-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .btn-wallet {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .btn-wallet:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--mono-bg);
+    }
+
+    .btn-wallet:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .wallet-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+    }
+
+    .wallet-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
     /* Sections */
     #connect-section, #sign-section, #result-section {
       margin-top: 1.5rem;
@@ -185,13 +244,12 @@
       padding: 0.75rem 1rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 4px;
       font-size: 0.875rem;
     }
 
     .match { color: var(--green); font-size: 0.8rem; }
-    .mismatch { color: var(--red); font-size: 0.8rem; }
-    .warn { color: #f59e0b; font-size: 0.8rem; }
+    .warn { color: #D4A04B; font-size: 0.8rem; }
 
     .addr-link {
       color: var(--accent);
@@ -199,6 +257,36 @@
     }
     .addr-link:hover {
       text-decoration: underline;
+    }
+
+    .copy-inline {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 0.7rem;
+      padding: 0 0.2rem;
+      cursor: pointer;
+      vertical-align: middle;
+      opacity: 0.5;
+      transition: opacity 0.15s;
+    }
+    .copy-inline:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      vertical-align: baseline;
+    }
+    .btn-link:hover {
+      color: var(--text);
     }
 
     #sign-error {
@@ -211,13 +299,13 @@
     .signature-box {
       background: var(--mono-bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 4px;
       padding: 1rem;
       margin: 1rem 0;
     }
 
     #signature-value {
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-family: Menlo, 'Courier New', monospace;
       font-size: 0.78rem;
       word-break: break-all;
       line-height: 1.5;
@@ -241,11 +329,160 @@
       gap: 0.5rem;
     }
 
+    /* Transaction warning banner */
+    .tx-warning {
+      background: rgba(212, 99, 75, 0.08);
+      border: 1px solid rgba(212, 99, 75, 0.25);
+      border-left: 3px solid var(--red);
+      border-radius: 0 4px 4px 0;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--red);
+    }
+
+    /* Format tabs in compose mode */
+    .format-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .tab {
+      flex: 1;
+      padding: 0.6rem;
+      background: var(--mono-bg);
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* Decoded function call */
+    .fn-decode {
+      background: var(--mono-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.5rem;
+    }
+    .fn-name {
+      color: var(--accent);
+      font-family: Menlo, 'Courier New', monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    /* TX result */
+    .tx-hash {
+      font-family: Menlo, 'Courier New', monospace;
+      font-size: 0.78rem;
+      word-break: break-all;
+      color: var(--green);
+    }
+    .tx-confirming {
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      margin-top: 0.75rem;
+    }
+
+    /* Form inputs for compose-tx */
+    .form-group { margin-bottom: 0.75rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 0.3rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: var(--mono-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.6rem 0.75rem;
+      font-family: Menlo, 'Courier New', monospace;
+      font-size: 0.78rem;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Demo cards */
+    .demo-cards {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .demo-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border);
+      border-radius: 0 4px 4px 0;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .demo-card:hover {
+      border-left-color: var(--accent);
+      background: var(--mono-bg);
+    }
+    .demo-card-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    .demo-card-desc {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+    .demo-card-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-family: Menlo, 'Courier New', monospace;
+      background: var(--mono-bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.1rem 0.4rem;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+      color: var(--accent);
+    }
+    .demo-card:hover .demo-card-badge {
+      border-color: var(--accent);
+    }
+    .compose-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+    }
+    .compose-divider::before,
+    .compose-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
     /* Error */
     .error {
-      background: #1a0a0a;
-      border: 1px solid #3a1515;
-      border-radius: 8px;
+      background: #1C1412;
+      border: 1px solid #3A2018;
+      border-left: 3px solid var(--red);
+      border-radius: 0 4px 4px 0;
       padding: 1.25rem;
       color: var(--red);
       font-size: 0.9rem;
@@ -258,28 +495,28 @@
       border-top: 1px solid var(--border);
     }
 
-    .explainer-toggle {
-      background: none;
-      border: none;
+    .explainer summary {
       color: var(--text-dim);
       font-size: 0.8rem;
       cursor: pointer;
-      padding: 0;
+      list-style: none;
       display: flex;
       align-items: center;
       gap: 0.4rem;
     }
 
-    .explainer-toggle:hover {
+    .explainer summary::-webkit-details-marker { display: none; }
+
+    .explainer summary:hover {
       color: var(--text);
     }
 
-    .explainer-toggle .arrow {
+    .explainer summary .arrow {
       transition: transform 0.2s;
       font-size: 0.65rem;
     }
 
-    .explainer-toggle.open .arrow {
+    .explainer[open] summary .arrow {
       transform: rotate(90deg);
     }
 
@@ -291,10 +528,11 @@
     }
 
     .explainer-content h4 {
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 500;
-      margin: 1rem 0 0.4rem 0;
+      color: var(--accent);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.4rem 0;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -325,11 +563,33 @@
     }
 
     .explainer-content code {
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-family: Menlo, 'Courier New', monospace;
       font-size: 0.78rem;
       background: var(--mono-bg);
       padding: 0.1rem 0.35rem;
       border-radius: 3px;
+    }
+
+    .explainer-content pre {
+      background: var(--mono-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      margin: 0.5rem 0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .explainer-content pre code {
+      background: none;
+      padding: 0;
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .explainer-content ol {
+      margin: 0.3rem 0 0.5rem 1.2rem;
     }
 
     /* Footer */
@@ -343,7 +603,7 @@
       gap: 0.5rem;
       font-size: 0.7rem;
       color: var(--text-dim);
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-family: Menlo, 'Courier New', monospace;
     }
 
     footer a {
@@ -352,7 +612,7 @@
     }
 
     footer a:hover {
-      color: var(--text);
+      color: var(--accent);
     }
 
     @media (max-width: 480px) {
@@ -365,9 +625,13 @@
 <body>
   <div class="container">
     <header>
-      <h1>SecureSign</h1>
+      <h1><a href="" id="home-link" style="color: inherit; text-decoration: none;">SecureSign</a></h1>
       <span class="build-info" id="git-hash"></span>
     </header>
+
+    <noscript>
+      <div class="error">SecureSign requires JavaScript to decode payloads and interact with your wallet.</div>
+    </noscript>
 
     <div id="content">
       <div class="error">Loading...</div>
@@ -375,9 +639,7 @@
 
     <div id="wallet-status" class="hidden"></div>
 
-    <div id="connect-section" class="hidden">
-      <button id="connect-btn" class="btn-primary">Connect Wallet</button>
-    </div>
+    <div id="connect-section" class="hidden"></div>
 
     <div id="sign-section" class="hidden">
       <button id="sign-btn" class="btn-primary">Sign with Wallet</button>
@@ -387,47 +649,121 @@
     <div id="result-section" class="hidden">
       <div class="result-header">
         <span class="check">&#10003;</span>
-        <span>Signed</span>
+        <span id="result-label">Signed</span>
       </div>
       <div class="signature-box">
         <div id="signature-value"></div>
       </div>
+      <div id="tx-confirmation" class="hidden"></div>
       <div class="result-actions">
         <button id="copy-btn" class="btn-secondary">Copy</button>
+        <a id="explorer-link" class="btn-secondary hidden" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">View on Explorer</a>
       </div>
     </div>
 
-    <div class="explainer">
-      <button class="explainer-toggle" id="explainer-toggle">
+    <details class="explainer" id="explainer">
+      <summary>
         <span class="arrow">&#9654;</span> How does this work?
-      </button>
-      <div class="explainer-content hidden" id="explainer-content">
+      </summary>
+      <div class="explainer-content">
         <h4>What is SecureSign?</h4>
-        <p>SecureSign is a static, client-side tool for reviewing and signing Ethereum payloads (EIP-712, EIP-191, raw transactions) using your browser wallet and hardware wallet (Trezor, Ledger).</p>
+        <p>SecureSign is a static, client-side tool for reviewing and signing Ethereum payloads using your browser wallet and hardware wallet (Trezor, Ledger). It runs entirely in your browser — no servers, no tracking, no cookies.</p>
+
+        <h4>Supported Formats</h4>
+        <ul>
+          <li><code>#712/&lt;payload&gt;</code> — <strong>EIP-712 typed data signing.</strong> The signature is displayed for you to copy. Common for DeFi orders, permits, and attestations.</li>
+          <li><code>#tx/&lt;payload&gt;</code> — <strong>Raw transactions.</strong> The transaction is broadcast on-chain after you confirm in your wallet. Common for token approvals, transfers, and contract interactions.</li>
+        </ul>
+
+        <h4>How It Works</h4>
+        <ol>
+          <li>A service (or person) builds an unsigned payload and encodes it in a SecureSign URL.</li>
+          <li>You open the link, review the decoded fields, and connect your wallet.</li>
+          <li>Your hardware wallet displays the payload for confirmation — you sign on-device.</li>
+          <li>For <strong>signatures</strong> (712): the result is displayed for you to copy back.</li>
+          <li>For <strong>transactions</strong> (tx): the signed transaction is broadcast immediately; you see the tx hash and confirmation status.</li>
+        </ol>
+        <p>Your private key never leaves your device.</p>
 
         <h4>Security Model</h4>
         <ul>
           <li>The payload is encoded in the <strong>URL fragment</strong> (after <code>#</code>). Fragments are never sent to any server — they stay entirely in your browser.</li>
-          <li>This page is a <strong>single static HTML file</strong> with all code inlined. No external scripts, no CDN, no tracking, no cookies.</li>
+          <li>This page is a <strong>single static HTML file</strong> with all code inlined. No external scripts, no CDN, no tracking.</li>
           <li>Designed for <strong>IPFS hosting</strong> — the content hash (CID) guarantees the page hasn't been tampered with.</li>
-          <li>The <strong>git commit hash</strong> and <strong>sha256</strong> of this page are displayed so you can verify the exact version you're running.</li>
-          <li>The only external calls are to your wallet (MetaMask RPC) when you click "Sign".</li>
+          <li>The <strong>git commit hash</strong> and <strong>sha256</strong> of this page are displayed so you can verify the exact version.</li>
+          <li>The only external calls are to your wallet extension (MetaMask/Rabby RPC) when you click Sign or Send.</li>
         </ul>
 
-        <h4>How It Works</h4>
+        <h4>URL Integrity</h4>
+        <p>URLs include a 6-character checksum to detect corruption. If a URL is truncated or modified, SecureSign will warn you before you interact with it.</p>
+
+        <h4>Integration Guide</h4>
+        <p>SecureSign URLs can be generated programmatically by any service or agent. The URL format is:</p>
+        <pre><code>https://&lt;host&gt;/#&lt;format&gt;/&lt;base64url-json&gt;.&lt;checksum&gt;</code></pre>
+        <p>Where:</p>
         <ul>
-          <li>A service (or person) builds an unsigned payload and encodes it in a SecureSign URL.</li>
-          <li>You open the link, review the decoded fields, and connect your wallet.</li>
-          <li>Your hardware wallet displays the payload for confirmation — you sign on-device.</li>
-          <li>The signature is displayed for you to copy back. Your private key never leaves your device.</li>
+          <li><code>format</code> is <code>712</code> (EIP-712 signing) or <code>tx</code> (transaction broadcast)</li>
+          <li><code>base64url-json</code> is the JSON payload encoded with base64url (RFC 4648 §5, no padding)</li>
+          <li><code>checksum</code> is the first 6 hex characters of SHA-256 of the base64url string</li>
         </ul>
+
+        <p><strong>EIP-712 payload</strong> (for signing messages, orders, permits):</p>
+        <pre><code>{
+  "primaryType": "Order",
+  "types": { "EIP712Domain": [...], "Order": [...] },
+  "domain": { "name": "...", "chainId": 137, "verifyingContract": "0x..." },
+  "message": { "maker": "0x...", "amount": "1000000", ... }
+}</code></pre>
+
+        <p><strong>Transaction payload</strong> (for approvals, transfers, contract calls):</p>
+        <pre><code>{
+  "to": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+  "data": "0x095ea7b3000...spender...amount",
+  "value": "0x0",
+  "chainId": 137
+}</code></pre>
+        <p>The <code>to</code> field (contract address) and <code>chainId</code> are required. <code>data</code> is the ABI-encoded function call. <code>value</code> is native currency in hex wei (default <code>0x0</code>). Gas and nonce are filled by the wallet.</p>
+
+        <p><strong>Python SDK:</strong></p>
+        <pre><code>from securesign import generate_signing_url
+
+url = generate_signing_url("tx", {
+    "to": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+    "data": "0x095ea7b3" + spender[2:].zfill(64) + hex(amount)[2:].zfill(64),
+    "chainId": 137
+})</code></pre>
+
+        <p><strong>TypeScript SDK:</strong></p>
+        <pre><code>import { generateSigningUrl } from 'securesign';
+
+const url = generateSigningUrl('tx', {
+  to: '0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174',
+  data: '0x095ea7b3...',
+  chainId: 137
+});</code></pre>
+
+        <p><strong>REST API:</strong></p>
+        <pre><code>curl -X POST https://api.securesign.xyz/api/v1/generate \
+  -H "Content-Type: application/json" \
+  -d '{"format":"tx","payload":{"to":"0x...","chainId":137,"data":"0x..."}}'</code></pre>
+
+        <p><strong>MCP Server (for Claude Code, Cursor, etc.):</strong></p>
+        <pre><code>// Add to .claude/settings.json or Cursor MCP config:
+{
+  "mcpServers": {
+    "securesign": { "command": "uvx", "args": ["securesign-mcp"] }
+  }
+}</code></pre>
+        <p>Your AI agent can then call <code>generate_signing_url("tx", payload)</code> directly as a tool.</p>
+
+        <p><strong>For AI agents:</strong> To propose a transaction to a human user, generate a SecureSign URL and send it to them (e.g. via chat or notification). The user opens the link in their browser, reviews the decoded transaction details, connects their wallet, and confirms. For EIP-712 signing, the user copies the resulting signature back to you. For transactions, the broadcast happens automatically — the user can share the tx hash. No API keys, no wallet connection sessions, no private key access required.</p>
 
         <h4>Why This Exists</h4>
-        <p>No existing tool lets you review and sign arbitrary EIP-712 typed data via a URL. WalletConnect requires real-time sessions. Gnosis Safe is multisig-specific. EIP-681 only covers simple transactions. SecureSign fills this gap.</p>
+        <p>No existing tool lets you review and sign arbitrary EIP-712 typed data or send transactions via a URL. WalletConnect requires real-time sessions. Gnosis Safe is multisig-specific. EIP-681 only covers simple transfers. SecureSign fills this gap — especially for AI agents and automated systems that need human wallet authorization without holding private keys.</p>
 
         <p>Built by <a href="https://x.com/uwwgo" target="_blank">@uwwgo</a>. Open source.</p>
       </div>
-    </div>
+    </details>
 
     <footer>
       <span id="build-hash"></span>
