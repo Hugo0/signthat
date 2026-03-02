@@ -22,6 +22,70 @@ export function truncate(hex: string, chars = 4): string {
   return `${hex.slice(0, chars + 2)}...${hex.slice(-chars)}`;
 }
 
+/** Escape HTML special characters to prevent XSS. */
+export function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** Compute a 6-char hex checksum of a string (first 24 bits of SHA-256). */
+export async function computeChecksum(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input);
+  // crypto.subtle requires secure context (HTTPS or localhost).
+  // Fall back to a simple hash for non-secure origins (e.g. LAN HTTP).
+  if (typeof crypto !== "undefined" && crypto.subtle) {
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    const bytes = new Uint8Array(hash);
+    return Array.from(bytes.slice(0, 3))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+  // djb2-based fallback — NOT cryptographic, just for URL integrity checks
+  let h = 5381;
+  for (const b of data) h = ((h << 5) + h + b) >>> 0;
+  return h.toString(16).padStart(8, "0").slice(0, 6);
+}
+
+/** Split payload.checksum from a combined string. Returns null checksum if absent. */
+export function splitChecksum(raw: string): { payload: string; checksum: string | null } {
+  const dotIdx = raw.lastIndexOf(".");
+  if (dotIdx === -1 || raw.length - dotIdx - 1 !== 6) {
+    return { payload: raw, checksum: null };
+  }
+  return {
+    payload: raw.slice(0, dotIdx),
+    checksum: raw.slice(dotIdx + 1),
+  };
+}
+
+/** Verify checksum. Returns true if valid or if no checksum present (backward compat). */
+export async function verifyChecksum(payload: string, checksum: string | null): Promise<boolean> {
+  if (!checksum) return true;
+  const expected = await computeChecksum(payload);
+  return expected === checksum;
+}
+
+/** Copy text to clipboard with fallback for non-secure contexts. */
+export async function copyToClipboard(text: string): Promise<void> {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  // Fallback: hidden textarea + execCommand
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+}
+
 /** Format a uint256 value that represents a token amount (6 decimals for USDC). */
 export function formatAmount(raw: string | number, decimals = 6): string {
   const n = BigInt(raw);

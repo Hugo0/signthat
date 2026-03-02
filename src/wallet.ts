@@ -32,7 +32,8 @@ declare global {
 
 export interface WalletState {
   connected: boolean;
-  address: string | null;
+  address: string | null;       // lowercase for comparison
+  addressRaw: string | null;    // original case from wallet (for RPC calls)
   chainId: number | null;
   providerName: string | null;
 }
@@ -94,21 +95,65 @@ export async function connectWallet(uuid?: string): Promise<WalletState> {
     method: "eth_chainId",
   })) as string;
 
+  const raw = accounts[0] ?? null;
+
   return {
     connected: true,
-    address: accounts[0]?.toLowerCase() ?? null,
+    address: raw?.toLowerCase() ?? null,
+    addressRaw: raw,
     chainId: parseInt(chainIdHex, 16),
     providerName,
   };
 }
 
-/** Sign EIP-712 typed data via the active provider. */
-export async function signTypedData(
+/** Switch to a specific chain if not already on it. */
+async function ensureChain(provider: EIP1193Provider, requiredChainId: number): Promise<void> {
+  const currentHex = (await provider.request({ method: "eth_chainId" })) as string;
+  const current = parseInt(currentHex, 16);
+  if (current !== requiredChainId) {
+    await provider.request({
+      method: "wallet_switchEthereumChain",
+      params: [{ chainId: "0x" + requiredChainId.toString(16) }],
+    });
+  }
+}
+
+/** Sign a personal message (EIP-191) via the active provider. */
+export async function personalSign(
   address: string,
-  typedData: object
+  message: string,
+  requiredChainId?: number
 ): Promise<string> {
   if (!activeProvider) {
     throw new Error("No wallet connected.");
+  }
+
+  if (requiredChainId) {
+    await ensureChain(activeProvider, requiredChainId);
+  }
+
+  // personal_sign expects hex-encoded message and address
+  const hex = "0x" + Array.from(new TextEncoder().encode(message)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const signature = (await activeProvider.request({
+    method: "personal_sign",
+    params: [hex, address],
+  })) as string;
+
+  return signature;
+}
+
+/** Sign EIP-712 typed data via the active provider, switching chain if needed. */
+export async function signTypedData(
+  address: string,
+  typedData: object,
+  requiredChainId?: number
+): Promise<string> {
+  if (!activeProvider) {
+    throw new Error("No wallet connected.");
+  }
+
+  if (requiredChainId) {
+    await ensureChain(activeProvider, requiredChainId);
   }
 
   const signature = (await activeProvider.request({
@@ -117,4 +162,64 @@ export async function signTypedData(
   })) as string;
 
   return signature;
+}
+
+/** Send a transaction via the active provider (wallet signs + broadcasts). */
+export async function sendTransaction(
+  tx: { to: string; data?: string; value?: string; chainId: number },
+  from?: string,
+): Promise<string> {
+  if (!activeProvider) {
+    throw new Error("No wallet connected.");
+  }
+
+  await ensureChain(activeProvider, tx.chainId);
+
+  // Resolve sender: explicit from > last connected account > fetch from wallet
+  let sender = from;
+  if (!sender) {
+    const accounts = (await activeProvider.request({
+      method: "eth_accounts",
+    })) as string[];
+    sender = accounts[0];
+  }
+  if (!sender) {
+    throw new Error("No account available. Reconnect your wallet.");
+  }
+
+  const txHash = (await activeProvider.request({
+    method: "eth_sendTransaction",
+    params: [{
+      from: sender,
+      to: tx.to,
+      data: tx.data,
+      value: tx.value ?? "0x0",
+    }],
+  })) as string;
+
+  return txHash;
+}
+
+/** Poll for a transaction receipt. Returns null on timeout. */
+export async function waitForReceipt(
+  txHash: string,
+  timeoutMs = 60_000,
+  pollMs = 3_000,
+): Promise<{ status: boolean; blockNumber: number } | null> {
+  if (!activeProvider) return null;
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const receipt = (await activeProvider.request({
+      method: "eth_getTransactionReceipt",
+      params: [txHash],
+    })) as Record<string, string> | null;
+    if (receipt) {
+      return {
+        status: receipt.status === "0x1",
+        blockNumber: parseInt(receipt.blockNumber, 16),
+      };
+    }
+    await new Promise((res) => setTimeout(res, pollMs));
+  }
+  return null;
 }

@@ -8,6 +8,7 @@
     "dev": "esbuild src/app.ts --bundle --outfile=dist/app.js --sourcemap --watch --serve=8420 --servedir=src"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
     "esbuild": "^0.24.0",
     "typescript": "^5.7.0"
   }
