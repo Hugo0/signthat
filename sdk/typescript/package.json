@@ -1,0 +1,14 @@
+{
+  "name": "securesign",
+  "version": "0.1.0",
+  "description": "SecureSign SDK -- generate signing URLs for Ethereum payloads",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node -e \"require('./dist/index.js')\""
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
