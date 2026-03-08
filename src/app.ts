@@ -59,7 +59,7 @@ function showError(msg: string) {
   $("content").innerHTML = `<div class="error">${msg}</div>`;
 }
 
-/** Generate a checksummed SecureSign URL. */
+/** Generate a checksummed SignThat URL. */
 async function buildUrl(format: string, jsonStr: string): Promise<string> {
   const encoded = base64urlEncode(jsonStr);
   const cs = await computeChecksum(encoded);
@@ -146,7 +146,7 @@ const DEMO_PAIRS = [
       title: "Verify",
       badge: "v-191",
       payload: {
-        message: "Hello from SecureSign!",
+        message: "Hello from SignThat!",
         signature: "0x" + "ab".repeat(32) + "cd".repeat(32) + "1b",
         signer: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
       },

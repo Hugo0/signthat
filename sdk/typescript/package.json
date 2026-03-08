@@ -1,7 +1,7 @@
 {
-  "name": "securesign",
+  "name": "signthat",
   "version": "0.1.0",
-  "description": "SecureSign SDK -- generate signing URLs for Ethereum payloads",
+  "description": "SignThat SDK -- generate signing URLs for Ethereum payloads",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {

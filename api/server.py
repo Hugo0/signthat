@@ -1,4 +1,4 @@
-"""SecureSign API — generate and decode signing URLs."""
+"""SignThat API — generate and decode signing URLs."""
 
 import os
 import sys
@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 # Add SDK to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "sdk", "python"))
-from securesign import (
+from signthat import (
     DEFAULT_BASE_URL,
     decode_signing_url,
     generate_signing_url,
@@ -24,8 +24,8 @@ _OG_PNG_PATH = os.path.join(os.path.dirname(__file__), "og.png")
 _OG_PNG = open(_OG_PNG_PATH, "rb").read() if os.path.exists(_OG_PNG_PATH) else None
 
 app = FastAPI(
-    title="SecureSign API",
-    description="Generate and decode SecureSign URLs for Ethereum signing payloads.",
+    title="SignThat API",
+    description="Generate and decode SignThat URLs for Ethereum signing payloads.",
     version="0.1.0",
 )
 
@@ -95,7 +95,7 @@ def generate(req: GenerateRequest) -> GenerateResponse:
 
 
 @app.get("/api/v1/decode", response_model=DecodeResponse)
-def decode(url: str = Query(..., description="SecureSign URL to decode")) -> DecodeResponse:
+def decode(url: str = Query(..., description="SignThat URL to decode")) -> DecodeResponse:
     try:
         fmt, payload = decode_signing_url(url)
     except (ValueError, IndexError, KeyError) as exc:

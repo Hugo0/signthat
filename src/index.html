@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SecureSign — Review &amp; Sign Ethereum Payloads</title>
+  <title>SignThat — Review &amp; Sign Ethereum Payloads</title>
   <meta name="description" content="Client-side tool for reviewing and signing EIP-712 typed data, personal messages, and transactions via hardware wallet. No server, no tracking. IPFS-hosted.">
   <meta name="theme-color" content="#C8A97E">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SecureSign — Sign Ethereum Payloads via URL">
+  <meta property="og:title" content="SignThat — Sign Ethereum Payloads via URL">
   <meta property="og:description" content="Zero-trust signing for AI agents and humans. 39KB, no backend, IPFS-hosted. Review EIP-712 data and transactions with your hardware wallet.">
-  <meta property="og:site_name" content="SecureSign">
-  <meta property="og:image" content="https://api.securesign.xyz/og.png">
+  <meta property="og:site_name" content="SignThat">
+  <meta property="og:image" content="https://api.signthat.org/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SecureSign — Sign Ethereum Payloads via URL">
+  <meta name="twitter:title" content="SignThat — Sign Ethereum Payloads via URL">
   <meta name="twitter:description" content="Zero-trust signing for AI agents and humans. 39KB, no backend, IPFS-hosted. Review EIP-712 data and transactions with your hardware wallet.">
-  <meta name="twitter:image" content="https://api.securesign.xyz/og.png">
+  <meta name="twitter:image" content="https://api.signthat.org/og.png">
   <meta name="twitter:creator" content="@uwwgo">
 
   <!-- Inline SVG Favicon -->
@@ -833,12 +833,12 @@
   <button id="clear-scribbles-btn">clear ink</button>
   <div class="container">
     <header>
-      <h1><a href="" id="home-link">SecureSign</a></h1>
+      <h1><a href="" id="home-link">SignThat</a></h1>
       <span class="build-info" id="git-hash"></span>
     </header>
 
     <noscript>
-      <div class="error">SecureSign requires JavaScript to decode payloads and interact with your wallet.</div>
+      <div class="error">SignThat requires JavaScript to decode payloads and interact with your wallet.</div>
     </noscript>
 
     <div id="content">
@@ -874,8 +874,8 @@
         <span class="arrow">&#9654;</span> How does this work?
       </summary>
       <div class="explainer-content">
-        <h4>What is SecureSign?</h4>
-        <p>SecureSign is a static, client-side tool for reviewing and signing Ethereum payloads using your browser wallet and hardware wallet (Trezor, Ledger). It runs entirely in your browser — no servers, no tracking, no cookies.</p>
+        <h4>What is SignThat?</h4>
+        <p>SignThat is a static, client-side tool for reviewing and signing Ethereum payloads using your browser wallet and hardware wallet (Trezor, Ledger). It runs entirely in your browser — no servers, no tracking, no cookies.</p>
 
         <h4>Supported Formats</h4>
         <ul>
@@ -885,7 +885,7 @@
 
         <h4>How It Works</h4>
         <ol>
-          <li>A service (or person) builds an unsigned payload and encodes it in a SecureSign URL.</li>
+          <li>A service (or person) builds an unsigned payload and encodes it in a SignThat URL.</li>
           <li>You open the link, review the decoded fields, and connect your wallet.</li>
           <li>Your hardware wallet displays the payload for confirmation — you sign on-device.</li>
           <li>For <strong>signatures</strong> (712): the result is displayed for you to copy back.</li>
@@ -903,10 +903,10 @@
         </ul>
 
         <h4>URL Integrity</h4>
-        <p>URLs include a 6-character checksum to detect corruption. If a URL is truncated or modified, SecureSign will warn you before you interact with it.</p>
+        <p>URLs include a 6-character checksum to detect corruption. If a URL is truncated or modified, SignThat will warn you before you interact with it.</p>
 
         <h4>Integration Guide</h4>
-        <p>SecureSign URLs can be generated programmatically by any service or agent. The URL format is:</p>
+        <p>SignThat URLs can be generated programmatically by any service or agent. The URL format is:</p>
         <pre><code>https://&lt;host&gt;/#&lt;format&gt;/&lt;base64url-json&gt;.&lt;checksum&gt;</code></pre>
         <p>Where:</p>
         <ul>
@@ -933,7 +933,7 @@
         <p>The <code>to</code> field (contract address) and <code>chainId</code> are required. <code>data</code> is the ABI-encoded function call. <code>value</code> is native currency in hex wei (default <code>0x0</code>). Gas and nonce are filled by the wallet.</p>
 
         <p><strong>Python SDK:</strong></p>
-        <pre><code>from securesign import generate_signing_url
+        <pre><code>from signthat import generate_signing_url
 
 url = generate_signing_url("tx", {
     "to": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
@@ -942,7 +942,7 @@ url = generate_signing_url("tx", {
 })</code></pre>
 
         <p><strong>TypeScript SDK:</strong></p>
-        <pre><code>import { generateSigningUrl } from 'securesign';
+        <pre><code>import { generateSigningUrl } from 'signthat';
 
 const url = generateSigningUrl('tx', {
   to: '0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174',
@@ -951,7 +951,7 @@ const url = generateSigningUrl('tx', {
 });</code></pre>
 
         <p><strong>REST API:</strong></p>
-        <pre><code>curl -X POST https://api.securesign.xyz/api/v1/generate \
+        <pre><code>curl -X POST https://api.signthat.org/api/v1/generate \
   -H "Content-Type: application/json" \
   -d '{"format":"tx","payload":{"to":"0x...","chainId":137,"data":"0x..."}}'</code></pre>
 
@@ -959,15 +959,15 @@ const url = generateSigningUrl('tx', {
         <pre><code>// Add to .claude/settings.json or Cursor MCP config:
 {
   "mcpServers": {
-    "securesign": { "command": "uvx", "args": ["securesign-mcp"] }
+    "signthat": { "command": "uvx", "args": ["signthat-mcp"] }
   }
 }</code></pre>
         <p>Your AI agent can then call <code>generate_signing_url("tx", payload)</code> directly as a tool.</p>
 
-        <p><strong>For AI agents:</strong> To propose a transaction to a human user, generate a SecureSign URL and send it to them (e.g. via chat or notification). The user opens the link in their browser, reviews the decoded transaction details, connects their wallet, and confirms. For EIP-712 signing, the user copies the resulting signature back to you. For transactions, the broadcast happens automatically — the user can share the tx hash. No API keys, no wallet connection sessions, no private key access required.</p>
+        <p><strong>For AI agents:</strong> To propose a transaction to a human user, generate a SignThat URL and send it to them (e.g. via chat or notification). The user opens the link in their browser, reviews the decoded transaction details, connects their wallet, and confirms. For EIP-712 signing, the user copies the resulting signature back to you. For transactions, the broadcast happens automatically — the user can share the tx hash. No API keys, no wallet connection sessions, no private key access required.</p>
 
         <h4>Why This Exists</h4>
-        <p>No existing tool lets you review and sign arbitrary EIP-712 typed data or send transactions via a URL. WalletConnect requires real-time sessions. Gnosis Safe is multisig-specific. EIP-681 only covers simple transfers. SecureSign fills this gap — especially for AI agents and automated systems that need human wallet authorization without holding private keys.</p>
+        <p>No existing tool lets you review and sign arbitrary EIP-712 typed data or send transactions via a URL. WalletConnect requires real-time sessions. Gnosis Safe is multisig-specific. EIP-681 only covers simple transfers. SignThat fills this gap — especially for AI agents and automated systems that need human wallet authorization without holding private keys.</p>
 
         <p>Built by <a href="https://x.com/uwwgo" target="_blank">@uwwgo</a>. Open source.</p>
       </div>
@@ -975,7 +975,7 @@ const url = generateSigningUrl('tx', {
 
     <footer>
       <span id="build-hash"></span>
-      <a href="https://github.com/anthropics/securesign" target="_blank">source</a>
+      <a href="https://github.com/Hugo0/signthat" target="_blank">source</a>
     </footer>
   </div>
   <!-- APP_SCRIPT_PLACEHOLDER -->

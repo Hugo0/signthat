@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Deploy SecureSign to IPFS via Pinata.
+# Deploy SignThat to IPFS via Pinata.
 # Reads JWT from openclaw secrets or PINATA_JWT env var.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-HTML="$SCRIPT_DIR/dist/securesign.html"
-SDK_PY="$SCRIPT_DIR/sdk/python/securesign.py"
+HTML="$SCRIPT_DIR/dist/signthat.html"
+SDK_PY="$SCRIPT_DIR/sdk/python/signthat.py"
 SDK_TS="$SCRIPT_DIR/sdk/typescript/src/index.ts"
 SECRETS_FILE="$HOME/.openclaw/workspace/.secrets/pinata.json"
 
@@ -30,7 +30,7 @@ RESPONSE=$(curl -s -X POST "https://api.pinata.cloud/pinning/pinFileToIPFS" \
     -H "Authorization: Bearer $PINATA_JWT" \
     -F "file=@${HTML};filename=index.html" \
     -F 'pinataOptions={"cidVersion":1}' \
-    -F 'pinataMetadata={"name":"securesign"}')
+    -F 'pinataMetadata={"name":"signthat"}')
 
 CID=$(echo "$RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['IpfsHash'])")
 

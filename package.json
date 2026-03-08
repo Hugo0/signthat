@@ -1,5 +1,5 @@
 {
-  "name": "securesign",
+  "name": "signthat",
   "version": "0.1.0",
   "description": "Review and sign Ethereum payloads via URL — static, IPFS-hosted, no backend",
   "private": true,

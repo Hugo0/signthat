@@ -1,4 +1,4 @@
-# SecureSign
+# SignThat
 
 Zero-trust Ethereum signing via URL. For AI agents and humans.
 
@@ -20,7 +20,7 @@ The payload lives in the **URL fragment** (after `#`) — it's never sent to any
 **Python SDK:**
 
 ```python
-from securesign import generate_signing_url
+from signthat import generate_signing_url
 
 url = generate_signing_url("tx", {
     "to": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
@@ -33,7 +33,7 @@ url = generate_signing_url("tx", {
 **TypeScript SDK:**
 
 ```typescript
-import { generateSigningUrl } from 'securesign';
+import { generateSigningUrl } from 'signthat';
 
 const url = generateSigningUrl('712', {
   primaryType: 'Order',
@@ -46,7 +46,7 @@ const url = generateSigningUrl('712', {
 **REST API:**
 
 ```bash
-curl -X POST https://api.securesign.xyz/api/v1/generate \
+curl -X POST https://api.signthat.org/api/v1/generate \
   -H "Content-Type: application/json" \
   -d '{"format": "tx", "payload": {"to": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174", "chainId": 137, "data": "0x095ea7b3..."}}'
 ```
@@ -56,9 +56,9 @@ curl -X POST https://api.securesign.xyz/api/v1/generate \
 ```json
 {
   "mcpServers": {
-    "securesign": {
+    "signthat": {
       "command": "uvx",
-      "args": ["securesign-mcp"]
+      "args": ["signthat-mcp"]
     }
   }
 }
@@ -80,7 +80,7 @@ https://<host>/#<format>/<base64url-json>.<checksum>
 
 ## For AI Agents
 
-To propose a transaction to a human user, generate a SecureSign URL and send it to them (via chat, notification, or any channel). The user opens the link in their browser, reviews the decoded transaction details, connects their wallet, and confirms.
+To propose a transaction to a human user, generate a SignThat URL and send it to them (via chat, notification, or any channel). The user opens the link in their browser, reviews the decoded transaction details, connects their wallet, and confirms.
 
 - **EIP-712 signing**: the user copies the resulting signature back to you
 - **Transactions**: broadcast happens automatically; the user shares the tx hash

@@ -1,4 +1,4 @@
-/** SecureSign SDK -- generate signing URLs for Ethereum payloads. */
+/** SignThat SDK -- generate signing URLs for Ethereum payloads. */
 
 import { createHash } from "crypto";
 
@@ -16,7 +16,7 @@ function computeChecksum(base64urlPayload: string): string {
 }
 
 /**
- * Generate a SecureSign URL for a signing payload.
+ * Generate a SignThat URL for a signing payload.
  *
  * @param format - Signing format: "712" (EIP-712) or "tx" (transaction).
  * @param payload - The signing payload (object or JSON string).
@@ -45,7 +45,7 @@ export function generateSigningUrl(
 }
 
 /**
- * Decode a SecureSign URL back into format + payload.
+ * Decode a SignThat URL back into format + payload.
  * Verifies checksum if present.
  *
  * @throws {Error} If checksum is present but doesn't match.

@@ -1,4 +1,4 @@
-"""Static OG image for SecureSign social previews."""
+"""Static OG image for SignThat social previews."""
 
 OG_SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
@@ -23,7 +23,7 @@ OG_SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <path d="M87 120 L96 129 L113 108" stroke="#C8A97E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 
   <!-- Title -->
-  <text x="152" y="130" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#C8A97E">SecureSign</text>
+  <text x="152" y="130" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#C8A97E">SignThat</text>
 
   <!-- Hero tagline -->
   <text x="72" y="210" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#E8E2D6">Review &amp; sign Ethereum</text>
@@ -50,5 +50,5 @@ OG_SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <text x="72" y="570" font-family="Menlo, 'Courier New', monospace" font-size="14" fill="#8C8578">45 KB · No Backend · IPFS-Hosted · Open Source</text>
 
   <!-- Domain -->
-  <text x="1128" y="570" font-family="Menlo, 'Courier New', monospace" font-size="13" fill="#C8A97E" text-anchor="end" opacity="0.5">securesign.xyz</text>
+  <text x="1128" y="570" font-family="Menlo, 'Courier New', monospace" font-size="13" fill="#C8A97E" text-anchor="end" opacity="0.5">signthat.org</text>
 </svg>"""

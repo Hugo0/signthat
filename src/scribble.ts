@@ -1,11 +1,11 @@
 /**
  * Scribble canvas — draw on the background with an ink pen.
- * Adapted from findjuris/particles.js, themed for SecureSign (brass on obsidian).
+ * Adapted from findjuris/particles.js, themed for SignThat (brass on obsidian).
  */
 
 const SCRIBBLE_COLOR = "#C8A97E";
 const SCRIBBLE_OPACITY = 0.35;
-const STORAGE_KEY = "securesign_scribbles";
+const STORAGE_KEY = "signthat_scribbles";
 const MAX_SCRIBBLES = 100;
 const ERASE_RADIUS = 20;
 const PARTICLE_SYMBOLS = ["§", "⚖", "✓", "¶", "◎", "⬡"];

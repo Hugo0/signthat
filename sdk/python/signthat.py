@@ -1,4 +1,4 @@
-"""SecureSign SDK — generate signing URLs for Ethereum payloads."""
+"""SignThat SDK — generate signing URLs for Ethereum payloads."""
 
 import base64
 import hashlib
@@ -25,7 +25,7 @@ def generate_signing_url(
     base_url: str = DEFAULT_BASE_URL,
     checksum: bool = True,
 ) -> str:
-    """Generate a SecureSign URL for a signing payload.
+    """Generate a SignThat URL for a signing payload.
 
     Args:
         format: Signing format — "712" (EIP-712), "tx" (transaction).
@@ -49,7 +49,7 @@ def generate_signing_url(
 
 
 def decode_signing_url(url: str) -> tuple[str, dict[str, Any]]:
-    """Decode a SecureSign URL back into format + payload.
+    """Decode a SignThat URL back into format + payload.
 
     Verifies checksum if present.
 

@@ -1,7 +1,7 @@
 [project]
-name = "securesign-mcp"
+name = "signthat-mcp"
 version = "0.1.0"
-description = "MCP server for SecureSign — let AI agents propose Ethereum transactions for human wallet approval"
+description = "MCP server for SignThat — let AI agents propose Ethereum transactions for human wallet approval"
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [project.scripts]
-securesign-mcp = "server:main"
+signthat-mcp = "server:main"
 
 [build-system]
 requires = ["hatchling"]

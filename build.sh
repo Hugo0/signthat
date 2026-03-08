@@ -21,11 +21,11 @@ import pathlib
 html = pathlib.Path('src/index.html').read_text()
 js = pathlib.Path('dist/app.js').read_text()
 out = html.replace('<!-- APP_SCRIPT_PLACEHOLDER -->', f'<script>{js}</script>')
-pathlib.Path('dist/securesign.html').write_text(out)
+pathlib.Path('dist/signthat.html').write_text(out)
 "
 
 # Compute sha256
-BUILD_HASH=$(sha256sum dist/securesign.html | cut -d' ' -f1)
+BUILD_HASH=$(sha256sum dist/signthat.html | cut -d' ' -f1)
 SHORT_HASH="${BUILD_HASH:0:16}"
 
 # Re-bundle with real build hash
@@ -44,13 +44,13 @@ import pathlib
 html = pathlib.Path('src/index.html').read_text()
 js = pathlib.Path('dist/app.js').read_text()
 out = html.replace('<!-- APP_SCRIPT_PLACEHOLDER -->', f'<script>{js}</script>')
-pathlib.Path('dist/securesign.html').write_text(out)
+pathlib.Path('dist/signthat.html').write_text(out)
 "
 
-FINAL_HASH=$(sha256sum dist/securesign.html | cut -d' ' -f1)
+FINAL_HASH=$(sha256sum dist/signthat.html | cut -d' ' -f1)
 
 echo ""
-echo "Built: dist/securesign.html"
+echo "Built: dist/signthat.html"
 echo "Git:   $GIT_HASH"
 echo "SHA256: $FINAL_HASH"
-echo "Size:  $(wc -c < dist/securesign.html) bytes"
+echo "Size:  $(wc -c < dist/signthat.html) bytes"
