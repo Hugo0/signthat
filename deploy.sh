@@ -49,7 +49,7 @@ echo
 sed -i "s|DEFAULT_BASE_URL = \".*\"|DEFAULT_BASE_URL = \"$GATEWAY_URL\"|" "$SDK_PY"
 echo "Updated SDK base URL in $SDK_PY"
 if [ -f "$SDK_TS" ]; then
-    sed -i "s|DEFAULT_BASE_URL = \".*\"|DEFAULT_BASE_URL = \"$GATEWAY_URL\"|" "$SDK_TS"
+    sed -i "s|\"https://dweb.link/ipfs/[^\"]*\"|\"$GATEWAY_URL\"|" "$SDK_TS"
     echo "Updated SDK base URL in $SDK_TS"
 fi
 

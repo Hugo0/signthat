@@ -3,7 +3,7 @@
 import { createHash } from "crypto";
 
 export const DEFAULT_BASE_URL =
-  "https://dweb.link/ipfs/bafkreigihlagsa6jolczk3vwwqezmbvgcysk6urf34eaphhc2o3gyl74aq";
+  "https://dweb.link/ipfs/bafkreigx6dt75a3ocm52z7bqosrmhtsomrql2u7sz42im5oai2blodx5pm";
 
 /** Base64url encode without padding. */
 function base64urlEncode(data: Buffer): string {

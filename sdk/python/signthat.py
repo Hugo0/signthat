@@ -5,7 +5,7 @@ import hashlib
 import json
 from typing import Any
 
-DEFAULT_BASE_URL = "https://dweb.link/ipfs/bafkreidnu77cipf5gbt62xgtzk6i5usynutyhtrin2rizrfo6mkmd4riyy"
+DEFAULT_BASE_URL = "https://dweb.link/ipfs/bafkreigx6dt75a3ocm52z7bqosrmhtsomrql2u7sz42im5oai2blodx5pm"
 
 
 def _base64url_encode(data: bytes) -> str:
